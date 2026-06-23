@@ -86,5 +86,4 @@ Recent improvements include:
 
 Contributors are encouraged to suggest new features, report issues, and participate in code reviews to continuously improve Quill.
 
-Build By:
-- Riya Tyagi
+Build By: Riya Tyagi
