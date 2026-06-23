@@ -85,3 +85,6 @@ Recent improvements include:
 - Updated feature descriptions and keyboard shortcuts.
 
 Contributors are encouraged to suggest new features, report issues, and participate in code reviews to continuously improve Quill.
+
+Build By:
+- Riya Tyagi
