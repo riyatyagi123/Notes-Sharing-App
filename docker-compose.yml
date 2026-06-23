@@ -1,0 +1,30 @@
+version: '3.8'
+
+services:
+  web:
+    build: .
+    ports:
+      - "5000:5000"
+    environment:
+      - SECRET_KEY=quill-production-secret-key-999
+      - DATABASE_URL=postgresql://quill_user:quill_pass@db:5432/quill_db
+      - FLASK_DEBUG=0
+    depends_on:
+      - db
+    volumes:
+      - quill_uploads:/app/app/static/images/avatars
+
+  db:
+    image: postgres:15-alpine
+    environment:
+      - POSTGRES_USER=quill_user
+      - POSTGRES_PASSWORD=quill_pass
+      - POSTGRES_DB=quill_db
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    ports:
+      - "5432:5432"
+
+volumes:
+  postgres_data:
+  quill_uploads:

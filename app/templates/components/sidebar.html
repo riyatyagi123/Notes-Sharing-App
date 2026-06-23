@@ -1,0 +1,88 @@
+<aside class="sidebar" id="sidebar">
+    <!-- Top Branding -->
+    <div class="sidebar-brand">
+        <div class="brand-logo">
+            <i data-lucide="feather"></i>
+        </div>
+        <div class="brand-text">
+            <h2>Quill</h2>
+            <span class="brand-subtitle">NOTES • CLEAR MIND</span>
+        </div>
+        <button class="sidebar-close-btn" id="sidebar-close-btn" title="Close Sidebar">
+            <i data-lucide="x"></i>
+        </button>
+    </div>
+
+    <!-- Navigation Menu -->
+    <nav class="sidebar-nav">
+        <ul class="nav-list">
+            <li class="nav-li">
+                <a href="{{ url_for('dashboard.index') }}" class="nav-item {% if active_page == 'dashboard' %}active{% endif %}">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>Dashboard</span>
+                </a>
+            </li>
+            <li class="nav-li">
+                <a href="{{ url_for('dashboard.all_notes') }}" class="nav-item {% if active_page == 'notes' %}active{% endif %}">
+                    <i data-lucide="file-text"></i>
+                    <span>All Notes</span>
+                </a>
+            </li>
+            <li class="nav-li">
+                <a href="{{ url_for('dashboard.favorites') }}" class="nav-item {% if active_page == 'favorites' %}active{% endif %}">
+                    <i data-lucide="star"></i>
+                    <span>Favorites</span>
+                </a>
+            </li>
+            <li class="nav-li">
+                <a href="{{ url_for('dashboard.archived') }}" class="nav-item {% if active_page == 'archived' %}active{% endif %}">
+                    <i data-lucide="archive"></i>
+                    <span>Archived</span>
+                </a>
+            </li>
+            <li class="nav-li">
+                <a href="{{ url_for('dashboard.trash') }}" class="nav-item {% if active_page == 'trash' %}active{% endif %}">
+                    <i data-lucide="trash-2"></i>
+                    <span>Trash</span>
+                </a>
+            </li>
+        </ul>
+    </nav>
+
+    <!-- Sidebar Bottom Controls -->
+    <div class="sidebar-footer">
+        <!-- Theme Toggle Switch -->
+        <div class="theme-toggle-container">
+            <div class="theme-label-group">
+                <i data-lucide="sun" id="theme-icon"></i>
+                <span id="theme-text">Light mode</span>
+            </div>
+            <label class="switch">
+                <input type="checkbox" id="theme-toggle">
+                <span class="slider round"></span>
+            </label>
+        </div>
+
+        <!-- User Profile Card -->
+        <div class="user-profile-card">
+            <a href="{{ url_for('dashboard.settings') }}" class="profile-link-wrap">
+                <div class="user-avatar-container">
+                    {% if current_user.profile_image %}
+                        <img src="{{ url_for('static', filename=current_user.profile_image) }}" alt="Avatar" class="user-avatar">
+                    {% else %}
+                        <div class="user-avatar placeholder">
+                            {{ current_user.name[0] | upper if current_user.name else 'U' }}
+                        </div>
+                    {% endif %}
+                </div>
+                <div class="user-details">
+                    <h4 class="user-name">{{ current_user.name }}</h4>
+                    <span class="user-email">{{ current_user.email }}</span>
+                </div>
+            </a>
+            <a href="{{ url_for('auth.logout') }}" class="logout-btn" title="Sign Out">
+                <i data-lucide="log-out"></i>
+            </a>
+        </div>
+    </div>
+</aside>

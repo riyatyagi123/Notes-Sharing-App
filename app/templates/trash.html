@@ -1,0 +1,104 @@
+{% extends 'base.html' %}
+
+{% block title %}Trash — Quill{% endblock %}
+
+{% block content %}
+<div class="notes-page-wrapper">
+    <!-- Header Row -->
+    <div class="page-title-row">
+        <div class="page-title-group">
+            <h2 class="page-main-title">Trash</h2>
+            <p class="page-subtitle">Restore anything within reach, or clear it forever.</p>
+        </div>
+        
+        <div class="page-actions-group">
+            {% if notes %}
+                <button class="btn btn-danger btn-sm" id="empty-trash-btn" onclick="NotesApp.emptyTrashConfirm()">
+                    <i data-lucide="trash-2"></i> Empty Trash
+                </button>
+            {% endif %}
+            
+            <div class="page-meta-badge">
+                <span class="note-count-badge" id="notes-badge-count">{{ pagination.total }} notes</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Grid Container -->
+    <div class="notes-grid-container" id="notes-list-container">
+        {% if notes %}
+            <div class="notes-grid">
+                {% for note in notes %}
+                    {% include 'components/note_card.html' %}
+                {% endfor %}
+            </div>
+            
+            <!-- Pagination -->
+            {% if pagination.pages > 1 %}
+                <div class="pagination-container">
+                    <div class="pagination-controls">
+                        {% if pagination.has_prev %}
+                            <a href="{{ url_for('dashboard.trash', page=pagination.prev_num) }}" class="page-btn prev-btn">
+                                <i data-lucide="chevron-left"></i> Previous
+                            </a>
+                        {% else %}
+                            <span class="page-btn disabled prev-btn"><i data-lucide="chevron-left"></i> Previous</span>
+                        {% endif %}
+                        
+                        <div class="page-numbers">
+                            {% for p in pagination.iter_pages() %}
+                                {% if p %}
+                                    {% if p == pagination.page %}
+                                        <span class="page-num active">{{ p }}</span>
+                                    {% else %}
+                                        <a href="{{ url_for('dashboard.trash', page=p) }}" class="page-num">{{ p }}</a>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="page-ellipsis">...</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        {% if pagination.has_next %}
+                            <a href="{{ url_for('dashboard.trash', page=pagination.next_num) }}" class="page-btn next-btn">
+                                Next <i data-lucide="chevron-right"></i>
+                            </a>
+                        {% else %}
+                            <span class="page-btn disabled next-btn">Next <i data-lucide="chevron-right"></i></span>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+            
+        {% else %}
+            <!-- Empty State -->
+            <div class="empty-state-card">
+                <div class="empty-state-icon">
+                    <i data-lucide="trash-2"></i>
+                </div>
+                <h3 class="empty-state-title">Trash is empty</h3>
+                <p class="empty-state-subtitle">Deleted notes will gather here.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+
+<!-- Custom Confirmation Dialog Modal -->
+<div class="modal-overlay" id="confirm-modal" style="display: none;">
+    <div class="modal-card small">
+        <div class="modal-header">
+            <h3 class="modal-title">Empty Trash?</h3>
+            <button class="modal-close-btn" onclick="NotesApp.closeConfirmModal()">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <div class="modal-body text-center">
+            <p class="confirm-message">Are you sure? This action cannot be undone.</p>
+        </div>
+        <div class="modal-footer justify-center">
+            <button class="btn btn-secondary" onclick="NotesApp.closeConfirmModal()">Cancel</button>
+            <button class="btn btn-danger" onclick="NotesApp.executeEmptyTrash()">Delete All</button>
+        </div>
+    </div>
+</div>
+{% endblock %}

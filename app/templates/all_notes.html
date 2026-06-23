@@ -1,0 +1,95 @@
+{% extends 'base.html' %}
+
+{% block title %}All Notes — Quill{% endblock %}
+
+{% block content %}
+<div class="notes-page-wrapper">
+    <!-- Header Section with Actions -->
+    <div class="page-title-row">
+        <div class="page-title-group">
+            <h2 class="page-main-title">All Notes</h2>
+            <p class="page-subtitle">Everything you've captured, in one cozy place.</p>
+        </div>
+        
+        <div class="page-actions-group">
+            <!-- Sorting Dropdown -->
+            <div class="sort-dropdown-container">
+                <label for="note-sort" class="sort-label">Sort by</label>
+                <div class="select-wrapper">
+                    <select id="note-sort" onchange="window.location.href=this.value;">
+                        <option value="{{ url_for('dashboard.all_notes', sort='newest') }}" {% if sort_by == 'newest' %}selected{% endif %}>Newest first</option>
+                        <option value="{{ url_for('dashboard.all_notes', sort='oldest') }}" {% if sort_by == 'oldest' %}selected{% endif %}>Oldest first</option>
+                        <option value="{{ url_for('dashboard.all_notes', sort='alphabetical') }}" {% if sort_by == 'alphabetical' %}selected{% endif %}>Alphabetical</option>
+                    </select>
+                    <i data-lucide="chevron-down" class="select-arrow"></i>
+                </div>
+            </div>
+            
+            <div class="page-meta-badge">
+                <span class="note-count-badge" id="notes-badge-count">{{ total_notes }} notes</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Notes Grid Container -->
+    <div class="notes-grid-container" id="notes-list-container">
+        {% if notes %}
+            <div class="notes-grid">
+                {% for note in notes %}
+                    {% include 'components/note_card.html' %}
+                {% endfor %}
+            </div>
+            
+            <!-- Pagination Controls -->
+            {% if pagination.pages > 1 %}
+                <div class="pagination-container">
+                    <div class="pagination-controls">
+                        <!-- Prev Page Button -->
+                        {% if pagination.has_prev %}
+                            <a href="{{ url_for('dashboard.all_notes', page=pagination.prev_num, sort=sort_by) }}" class="page-btn prev-btn">
+                                <i data-lucide="chevron-left"></i> Previous
+                            </a>
+                        {% else %}
+                            <span class="page-btn disabled prev-btn"><i data-lucide="chevron-left"></i> Previous</span>
+                        {% endif %}
+                        
+                        <!-- Page Number Indicators -->
+                        <div class="page-numbers">
+                            {% for p in pagination.iter_pages(left_edge=1, right_edge=1, left_current=2, right_current=2) %}
+                                {% if p %}
+                                    {% if p == pagination.page %}
+                                        <span class="page-num active">{{ p }}</span>
+                                    {% else %}
+                                        <a href="{{ url_for('dashboard.all_notes', page=p, sort=sort_by) }}" class="page-num">{{ p }}</a>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="page-ellipsis">...</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        <!-- Next Page Button -->
+                        {% if pagination.has_next %}
+                            <a href="{{ url_for('dashboard.all_notes', page=pagination.next_num, sort=sort_by) }}" class="page-btn next-btn">
+                                Next <i data-lucide="chevron-right"></i>
+                            </a>
+                        {% else %}
+                            <span class="page-btn disabled next-btn">Next <i data-lucide="chevron-right"></i></span>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+            
+        {% else %}
+            <!-- Empty State -->
+            <div class="empty-state-card">
+                <div class="empty-state-icon">
+                    <i data-lucide="file-text"></i>
+                </div>
+                <h3 class="empty-state-title">No notes yet</h3>
+                <p class="empty-state-subtitle">Tap the + button to capture your first thought.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

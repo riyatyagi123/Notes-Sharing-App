@@ -1,0 +1,50 @@
+<div class="modal-overlay" id="note-modal" style="display: none;">
+    <div class="modal-card">
+        <!-- Modal Header -->
+        <div class="modal-header">
+            <h3 class="modal-title" id="modal-title-label">New Note</h3>
+            <button class="modal-close-btn" id="modal-close-btn" title="Close Modal (Esc)">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        
+        <!-- Modal Form -->
+        <form id="note-form" onsubmit="event.preventDefault();">
+            <input type="hidden" id="modal-note-id" value="">
+            
+            <div class="modal-body">
+                <!-- Title Field -->
+                <input 
+                    type="text" 
+                    id="modal-note-title" 
+                    class="modal-input-title" 
+                    placeholder="Title" 
+                    maxlength="200" 
+                    required
+                >
+                
+                <!-- Content Area -->
+                <textarea 
+                    id="modal-note-content" 
+                    class="modal-textarea-content" 
+                    placeholder="Start writing..." 
+                    maxlength="1000"
+                ></textarea>
+            </div>
+            
+            <!-- Modal Footer -->
+            <div class="modal-footer">
+                <div class="modal-status-group">
+                    <span id="char-counter" class="char-counter">0 / 1000</span>
+                    <span id="autosave-indicator" class="autosave-indicator" style="display: none;">
+                        <i data-lucide="check" class="check-icon"></i> Draft saved
+                    </span>
+                </div>
+                <div class="modal-action-buttons">
+                    <button type="button" class="btn btn-secondary" id="modal-cancel-btn">Cancel</button>
+                    <button type="submit" class="btn btn-primary" id="modal-save-btn">Save Note</button>
+                </div>
+            </div>
+        </form>
+    </div>
+</div>

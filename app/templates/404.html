@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Page Not Found — Quill{% endblock %}
+
+{% block content %}
+<div class="error-page-container">
+    <div class="error-visual">
+        <span class="error-code">404</span>
+    </div>
+    <h2 class="error-title">Mind is empty here</h2>
+    <p class="error-message">The page you are looking for does not exist or has been moved.</p>
+    <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">
+        <i data-lucide="arrow-left"></i> Back to Dashboard
+    </a>
+</div>
+{% endblock %}

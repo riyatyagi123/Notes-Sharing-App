@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="csrf-token" content="{{ csrf_token() }}">
+    <title>{% block title %}Quill — Clear Mind{% endblock %}</title>
+    
+    <!-- Google Fonts: Poppins -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Custom Styles -->
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/responsive.css') }}">
+    
+    <!-- Inline script to apply theme instantly and prevent light flash -->
+    <script>
+        (function() {
+            const savedTheme = localStorage.getItem('theme');
+            if (savedTheme === 'dark') {
+                document.documentElement.classList.add('dark-theme');
+            } else {
+                document.documentElement.classList.remove('dark-theme');
+            }
+        })();
+    </script>
+</head>
+<body>
+    <div class="app-container {% if not current_user.is_authenticated %}auth-layout{% endif %}">
+        {% if current_user.is_authenticated %}
+            <!-- Left Sidebar -->
+            {% include 'components/sidebar.html' %}
+            
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <!-- Header / Navbar -->
+                {% include 'components/navbar.html' %}
+                
+                <!-- Page Content -->
+                <div class="page-content-wrapper">
+                    {% block content %}{% endblock %}
+                </div>
+            </main>
+            
+            <!-- Floating Action Button -->
+            <button class="fab-btn" id="create-note-fab" title="Create New Note (Ctrl+N)">
+                <i data-lucide="plus"></i>
+            </button>
+            
+            <!-- Note Creation & Editing Modal -->
+            {% include 'components/note_modal.html' %}
+        {% else %}
+            <!-- Unauthenticated view (Login/Register layouts) -->
+            <div class="auth-container">
+                <div class="auth-card-wrapper">
+                    {% block auth_content %}{% endblock %}
+                </div>
+                <div class="auth-image-side">
+                    <div class="auth-image-overlay"></div>
+                    <div class="auth-image-content">
+                        <h3>"A room without books is like a body without a soul."</h3>
+                        <p>— Marcus Tullius Cicero</p>
+                    </div>
+                </div>
+            </div>
+        {% endif %}
+    </div>
+
+    <!-- Toast Notifications Container -->
+    <div class="toast-container" id="toast-container">
+        <!-- Backend Flash Messages -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+            {% if messages %}
+                {% for category, message in messages %}
+                    <div class="toast-alert {{ category }}" role="alert">
+                        {% if category == 'success' %}
+                            <i data-lucide="check-circle" class="toast-icon"></i>
+                        {% elif category == 'danger' %}
+                            <i data-lucide="alert-circle" class="toast-icon"></i>
+                        {% else %}
+                            <i data-lucide="info" class="toast-icon"></i>
+                        {% endif %}
+                        <span class="toast-message">{{ message }}</span>
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+    </div>
+
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <!-- Scripts -->
+    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
+    {% if current_user.is_authenticated %}
+        <script src="{{ url_for('static', filename='js/main.js') }}"></script>
+        <script src="{{ url_for('static', filename='js/notes.js') }}"></script>
+    {% endif %}
+    
+    <script>
+        // Initialize Lucide icons on page load
+        lucide.createIcons();
+    </script>
+</body>
+</html>

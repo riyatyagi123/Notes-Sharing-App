@@ -1,0 +1,75 @@
+{% extends 'base.html' %}
+
+{% block title %}Favorites — Quill{% endblock %}
+
+{% block content %}
+<div class="notes-page-wrapper">
+    <div class="page-title-row">
+        <div class="page-title-group">
+            <h2 class="page-main-title">Favorites</h2>
+            <p class="page-subtitle">The notes that sparked something.</p>
+        </div>
+        <div class="page-meta-badge">
+            <span class="note-count-badge" id="notes-badge-count">{{ pagination.total }} notes</span>
+        </div>
+    </div>
+
+    <!-- Notes Grid Container -->
+    <div class="notes-grid-container" id="notes-list-container">
+        {% if notes %}
+            <div class="notes-grid">
+                {% for note in notes %}
+                    {% include 'components/note_card.html' %}
+                {% endfor %}
+            </div>
+            
+            <!-- Pagination controls -->
+            {% if pagination.pages > 1 %}
+                <div class="pagination-container">
+                    <div class="pagination-controls">
+                        {% if pagination.has_prev %}
+                            <a href="{{ url_for('dashboard.favorites', page=pagination.prev_num) }}" class="page-btn prev-btn">
+                                <i data-lucide="chevron-left"></i> Previous
+                            </a>
+                        {% else %}
+                            <span class="page-btn disabled prev-btn"><i data-lucide="chevron-left"></i> Previous</span>
+                        {% endif %}
+                        
+                        <div class="page-numbers">
+                            {% for p in pagination.iter_pages() %}
+                                {% if p %}
+                                    {% if p == pagination.page %}
+                                        <span class="page-num active">{{ p }}</span>
+                                    {% else %}
+                                        <a href="{{ url_for('dashboard.favorites', page=p) }}" class="page-num">{{ p }}</a>
+                                    {% endif %}
+                                {% else %}
+                                    <span class="page-ellipsis">...</span>
+                                {% endif %}
+                            {% endfor %}
+                        </div>
+
+                        {% if pagination.has_next %}
+                            <a href="{{ url_for('dashboard.favorites', page=pagination.next_num) }}" class="page-btn next-btn">
+                                Next <i data-lucide="chevron-right"></i>
+                            </a>
+                        {% else %}
+                            <span class="page-btn disabled next-btn">Next <i data-lucide="chevron-right"></i></span>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endif %}
+            
+        {% else %}
+            <!-- Empty State -->
+            <div class="empty-state-card">
+                <div class="empty-state-icon">
+                    <i data-lucide="star"></i>
+                </div>
+                <h3 class="empty-state-title">No favorites yet</h3>
+                <p class="empty-state-subtitle">Star a note to find it here in a heartbeat.</p>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

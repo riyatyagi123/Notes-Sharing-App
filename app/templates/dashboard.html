@@ -1,0 +1,82 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard — Quill{% endblock %}
+
+{% block content %}
+<div class="dashboard-wrapper">
+    <!-- Page Intro Header -->
+    <div class="page-title-row">
+        <div class="page-title-group">
+            <h2 class="page-main-title">Dashboard</h2>
+            <p class="page-subtitle">A calm overview of your latest thoughts.</p>
+        </div>
+        <div class="page-meta-badge">
+            <span class="note-count-badge" id="notes-badge-count">{{ total_notes }} active notes</span>
+        </div>
+    </div>
+
+    <!-- Stats Overview Cards Grid -->
+    <div class="stats-grid">
+        <a href="{{ url_for('dashboard.all_notes') }}" class="stat-card">
+            <div class="stat-icon-wrapper blue-tint">
+                <i data-lucide="file-text"></i>
+            </div>
+            <div class="stat-data">
+                <span class="stat-label">Total Notes</span>
+                <h3 class="stat-number">{{ total_notes }}</h3>
+            </div>
+        </a>
+        <a href="{{ url_for('dashboard.favorites') }}" class="stat-card">
+            <div class="stat-icon-wrapper yellow-tint">
+                <i data-lucide="star"></i>
+            </div>
+            <div class="stat-data">
+                <span class="stat-label">Favorites</span>
+                <h3 class="stat-number">{{ favorites }}</h3>
+            </div>
+        </a>
+        <a href="{{ url_for('dashboard.archived') }}" class="stat-card">
+            <div class="stat-icon-wrapper purple-tint">
+                <i data-lucide="archive"></i>
+            </div>
+            <div class="stat-data">
+                <span class="stat-label">Archived</span>
+                <h3 class="stat-number">{{ archived }}</h3>
+            </div>
+        </a>
+        <a href="{{ url_for('dashboard.trash') }}" class="stat-card">
+            <div class="stat-icon-wrapper red-tint">
+                <i data-lucide="trash-2"></i>
+            </div>
+            <div class="stat-data">
+                <span class="stat-label">Trash</span>
+                <h3 class="stat-number">{{ trash }}</h3>
+            </div>
+        </a>
+    </div>
+
+    <!-- Recent Notes Section -->
+    <div class="recent-section">
+        <h3 class="section-title">Recent Notes</h3>
+        
+        <div class="notes-grid-container" id="notes-list-container">
+            {% if recent_notes %}
+                <div class="notes-grid">
+                    {% for note in recent_notes %}
+                        {% include 'components/note_card.html' %}
+                    {% endfor %}
+                </div>
+            {% else %}
+                <!-- Empty State -->
+                <div class="empty-state-card">
+                    <div class="empty-state-icon">
+                        <i data-lucide="file-text"></i>
+                    </div>
+                    <h3 class="empty-state-title">Your dashboard is quiet</h3>
+                    <p class="empty-state-subtitle">Start writing — your latest notes will live here.</p>
+                </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

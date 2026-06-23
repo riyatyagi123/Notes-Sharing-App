@@ -1,0 +1,38 @@
+<div class="note-card {% if note.is_favorite %}note-favorite{% endif %}" data-id="{{ note.id }}" data-note="{{ note.to_dict() | tojson | forceescape }}">
+    <div class="note-card-body" onclick="NotesApp.openEditModal({{ note.id }})">
+        <h3 class="note-card-title">{{ note.title or 'Untitled Note' }}</h3>
+        <p class="note-card-preview">
+            {% if note.content %}
+                {{ note.content | truncate(120, True, '...') }}
+            {% else %}
+                <span class="preview-empty">No content...</span>
+            {% endif %}
+        </p>
+    </div>
+    
+    <div class="note-card-footer">
+        <span class="note-card-date">{{ note.created_at.strftime('%b %d, %Y') }}</span>
+        <div class="note-card-actions">
+            {% if note.is_deleted %}
+                <!-- Trash Actions -->
+                <button class="action-btn card-restore-btn" onclick="event.stopPropagation(); NotesApp.restoreNote({{ note.id }})" title="Restore Note">
+                    <i data-lucide="rotate-ccw"></i>
+                </button>
+                <button class="action-btn card-delete-perm-btn" onclick="event.stopPropagation(); NotesApp.deleteNotePermanent({{ note.id }})" title="Delete Permanently">
+                    <i data-lucide="trash-2"></i>
+                </button>
+            {% else %}
+                <!-- Regular Actions -->
+                <button class="action-btn card-fav-btn {% if note.is_favorite %}active{% endif %}" onclick="event.stopPropagation(); NotesApp.toggleFavorite({{ note.id }}, this)" title="Star Note">
+                    <i data-lucide="star"></i>
+                </button>
+                <button class="action-btn card-archive-btn {% if note.is_archived %}active{% endif %}" onclick="event.stopPropagation(); NotesApp.toggleArchive({{ note.id }}, this)" title="Archive Note">
+                    <i data-lucide="archive"></i>
+                </button>
+                <button class="action-btn card-delete-btn" onclick="event.stopPropagation(); NotesApp.deleteNoteToTrash({{ note.id }})" title="Move to Trash">
+                    <i data-lucide="trash-2"></i>
+                </button>
+            {% endif %}
+        </div>
+    </div>
+</div>

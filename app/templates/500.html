@@ -1,0 +1,16 @@
+{% extends 'base.html' %}
+
+{% block title %}Server Error — Quill{% endblock %}
+
+{% block content %}
+<div class="error-page-container">
+    <div class="error-visual">
+        <span class="error-code">500</span>
+    </div>
+    <h2 class="error-title">A thought slipped</h2>
+    <p class="error-message">Something went wrong on our end. We are looking into it.</p>
+    <a href="{{ url_for('dashboard.index') }}" class="btn btn-primary">
+        <i data-lucide="refresh-cw"></i> Refresh Page
+    </a>
+</div>
+{% endblock %}
