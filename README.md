@@ -71,3 +71,17 @@ When inside the note editor modal:
 - **Autosave Drafts:** Automatically backups active card forms to `localStorage` every 5 seconds to prevent data losses on refresh/disconnects.
 - **Debounced Search:** Live filter notes instantly by title or content as you type, without reloading the page.
 - **Profile Customizations:** Adjust usernames, change security passwords, crop profile images, or permanently delete the account.
+
+---
+
+## Pair Programming Contribution
+
+This project demonstrates collaborative development practices through pair programming and shared contributions.
+
+Recent improvements include:
+- Enhanced documentation for local setup and deployment.
+- Improved project structure for maintainability.
+- Added notes regarding production-ready Docker deployment.
+- Updated feature descriptions and keyboard shortcuts.
+
+Contributors are encouraged to suggest new features, report issues, and participate in code reviews to continuously improve Quill.
